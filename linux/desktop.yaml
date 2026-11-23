@@ -32,12 +32,23 @@
     mode: "0644"
   register: idle_suspend
 
+# Without a desktop environment's power manager, logind handles the power key
+# and shuts down by default.
+- name: Power key suspends
+  ansible.builtin.copy:
+    content: |
+      [Login]
+      HandlePowerKey=suspend
+    dest: /etc/systemd/logind.conf.d/power-key.conf
+    mode: "0644"
+  register: power_key
+
 # Restarting logind would end the desktop session.
-- name: Reload logind for idle suspend
+- name: Reload logind for its settings
   ansible.builtin.systemd_service:
     name: systemd-logind
     state: reloaded
-  when: idle_suspend.changed
+  when: idle_suspend.changed or power_key.changed
 
 - name: NVIDIA suspend services
   ansible.builtin.stat:
