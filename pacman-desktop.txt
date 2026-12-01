@@ -21,6 +21,7 @@ qt6ct
 resources
 rofi
 ttf-hack-nerd
+udiskie
 variety
 xclip
 xdg-user-dirs
