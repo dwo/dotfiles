@@ -4,6 +4,20 @@ theme = "ctp-mocha"
 [icons]
 icons = "material-nf"
 
+# A drive's own eject button leaves the disc mounted, blocking the next one,
+# so eject from here instead.
+[[block]]
+block = "custom"
+if_command = "test -b /dev/sr0"
+command = "lsblk -no LABEL /dev/sr0"
+interval = 2
+hide_when_empty = true
+format = " \U000F01EA $text "
+[[block.click]]
+button = "left"
+cmd = "printf 'Eject\\nCancel\\n' | rofi -dmenu -no-custom -location 3 -yoffset 30 -theme-str 'window { width: 20em; } listview { lines: 2; }' -p \"Eject $(lsblk -no LABEL /dev/sr0)?\" | grep -qx Eject && udiskie-umount --eject /dev/sr0"
+update = true
+
 [[block]]
 block = "cpu"
 info_cpu = 20

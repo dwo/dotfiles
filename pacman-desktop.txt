@@ -20,6 +20,7 @@ polkit-gnome
 qt6ct
 rofi
 ttf-hack-nerd
+udiskie
 variety
 xclip
 xdg-user-dirs
