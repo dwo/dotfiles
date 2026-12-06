@@ -18,6 +18,7 @@ pavucontrol
 picom
 polkit-gnome
 qt6ct
+resources
 rofi
 ttf-hack-nerd
 variety
