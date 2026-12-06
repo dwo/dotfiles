@@ -13,6 +13,32 @@
     dest: /etc/X11/xorg.conf.d/30-natural-scrolling.conf
     mode: "0644"
 
+# xss-lock marks the session idle when the X screensaver starts, after 10
+# minutes without input, so this suspends half an hour after the last input.
+# Apps that suspend the screensaver, like games and video players, prevent it.
+- name: Logind settings directory
+  ansible.builtin.file:
+    path: /etc/systemd/logind.conf.d
+    state: directory
+    mode: "0755"
+
+- name: Suspend when idle
+  ansible.builtin.copy:
+    content: |
+      [Login]
+      IdleAction=suspend
+      IdleActionSec=20min
+    dest: /etc/systemd/logind.conf.d/idle-suspend.conf
+    mode: "0644"
+  register: idle_suspend
+
+# Restarting logind would end the desktop session.
+- name: Reload logind for idle suspend
+  ansible.builtin.systemd_service:
+    name: systemd-logind
+    state: reloaded
+  when: idle_suspend.changed
+
 - name: NVIDIA suspend services
   ansible.builtin.stat:
     path: /usr/lib/systemd/system/nvidia-suspend.service
