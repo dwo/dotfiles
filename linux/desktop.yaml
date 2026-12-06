@@ -104,11 +104,12 @@
     state: directory
     mode: "0755"
 
-- name: Notifications held back in fullscreen
+- name: Notification settings
   ansible.builtin.copy:
-    src: "{{ playbook_dir }}/dunst-fullscreen.conf"
-    dest: /etc/dunst/dunstrc.d/fullscreen.conf
+    src: "{{ playbook_dir }}/dunst-{{ item }}.conf"
+    dest: "/etc/dunst/dunstrc.d/{{ item }}.conf"
     mode: "0644"
+  loop: [click, fullscreen]
 
 # The kernel's default 30-50 ms interval limits mice to 20-33 updates a second,
 # which makes pointer motion visibly choppy.

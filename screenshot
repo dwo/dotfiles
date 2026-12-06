@@ -1,0 +1,11 @@
+#!/bin/sh
+# Saves a screenshot to Pictures and the clipboard, then offers it in Files.
+# Arguments go to maim, e.g. --select.
+file="$(xdg-user-dir PICTURES)/$(date +%F-%H%M%S).png"
+maim "$@" "$file" || exit
+xclip -selection clipboard -t image/png < "$file"
+action=$(notify-send --app-name=Screenshot --icon="$file" \
+  --action=show='Show in Files' 'Screenshot saved' "${file##*/}")
+if [ "$action" = show ]; then
+  exec nautilus --select "$file"
+fi

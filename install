@@ -48,6 +48,7 @@ if [ -e /etc/systemd/system/display-manager.service ]; then
   mkdir -p "$HOME"/.local/bin
   cp lock-screen "$HOME"/.local/bin/lock-screen
   cp rofi-askpass "$HOME"/.local/bin/rofi-askpass
+  cp screenshot "$HOME"/.local/bin/screenshot
   mkdir -p "$HOME"/.config/systemd/user
   cp variety-next.service variety-next.timer "$HOME"/.config/systemd/user/
   systemctl --user daemon-reload
