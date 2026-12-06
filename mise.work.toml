@@ -1,4 +1,5 @@
 [tools]
+checkov = "latest"
 terraform = "latest"
 tflint = "latest"
-tfsec = "latest"
+trivy = "latest"

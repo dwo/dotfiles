@@ -1,34 +1,19 @@
 # ignore .claude dirs at any level
 .claude/
 
-# Code
-tags
-
-# IntelliJ
-*.iml
-.idea
-
 # MacOS
 .DS_Store
-
-# Node
-npm-debug.log
 
 # Python
 *.egg-info
 *.pyc
-.eggs
-.ipynb_checkpoints
 .mypy_cache
 .venv
 __pycache__
 venv
 
 # Vim
-.*.swn
-.*.swo
-.*.swp
-.swo
+.*.sw?
 
 # Git
 .worktrees

@@ -1,39 +1,15 @@
-[submodule "dotvim/vendor/css.vim"]
-	path = dotvim/vendor/css.vim
-	url = https://github.com/JulesWang/css.vim.git
-[submodule "dotvim/vendor/vim-go"]
-	path = dotvim/vendor/vim-go
-	url = https://github.com/fatih/vim-go.git
 [submodule "dotvim/vendor/vim-javascript"]
 	path = dotvim/vendor/vim-javascript
 	url = https://github.com/pangloss/vim-javascript
-[submodule "dotvim/vendor/vim-jsx"]
-	path = dotvim/vendor/vim-jsx
-	url = https://github.com/mxw/vim-jsx
-[submodule "dotvim/vendor/vim-jinja"]
-	path = dotvim/vendor/vim-jinja
-	url = https://github.com/lepture/vim-jinja.git
 [submodule "dotvim/vendor/ansible-vim"]
 	path = dotvim/vendor/ansible-vim
 	url = https://github.com/pearofducks/ansible-vim.git
-[submodule "dotvim/vendor/jq.vim"]
-	path = dotvim/vendor/jq.vim
-	url = https://github.com/vito-c/jq.vim.git
-[submodule "dotvim/vendor/vim-terraform"]
-	path = dotvim/vendor/vim-terraform
-	url = git@github.com:hashivim/vim-terraform.git
-[submodule "dotvim/vendor/typescript-vim"]
-	path = dotvim/vendor/typescript-vim
-	url = git@github.com:leafgarland/typescript-vim.git
 [submodule "dotvim/vendor/vim-yaml"]
 	path = dotvim/vendor/vim-yaml
-	url = git@github.com:stephpy/vim-yaml.git
-[submodule "dotvim/vendor/vim-python-pep8-indent"]
-	path = dotvim/vendor/vim-python-pep8-indent
-	url = git@github.com:Vimjas/vim-python-pep8-indent.git
+	url = https://github.com/stephpy/vim-yaml.git
 [submodule "dotvim/vendor/vim-vinegar"]
 	path = dotvim/vendor/vim-vinegar
 	url = https://github.com/tpope/vim-vinegar.git
 [submodule "dotvim/vendor/ale"]
 	path = dotvim/vendor/ale
-	url = git@github.com:dense-analysis/ale.git
+	url = https://github.com/dense-analysis/ale.git

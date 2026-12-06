@@ -1,8 +1,11 @@
 [tools]
 gh = "latest"
+go = "latest"
+"go:golang.org/x/tools/gopls" = "latest"
 hadolint = "latest"
 jq = "latest"
 node = "24"
+"pipx:vulture" = "latest"
 ruff = "latest"
 shellcheck = "latest"
 uv = "latest"
