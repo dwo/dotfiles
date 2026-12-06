@@ -45,6 +45,8 @@ prompt {
 }
 
 entry {
+    text-color: @text;
+    cursor-color: @lavender;
     placeholder: "Search";
     placeholder-color: @overlay0;
 }
