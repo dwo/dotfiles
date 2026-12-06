@@ -70,6 +70,10 @@ bindsym $mod+Escape exec --no-startup-id loginctl lock-session
 
 bindsym $mod+d exec --no-startup-id rofi -show drun
 
+# Hold Super and press Tab to step through windows; releasing Super switches.
+# The first row is the focused window, so start on the one before it.
+bindsym $mod+Tab exec --no-startup-id "rofi -show window -selected-row 1 -kb-accept-entry '!Super-Tab,!Super+Super_L,Return' -kb-row-down 'Super+Tab,Down' -kb-row-up 'Super+ISO_Left_Tab,Up' -kb-cancel 'Super+Escape,Escape'"
+
 bindsym $mod+j focus left
 bindsym $mod+k focus down
 bindsym $mod+l focus up

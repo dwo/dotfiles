@@ -1,0 +1,94 @@
+configuration {
+    font: "Hack Nerd Font 11";
+    icon-theme: "Papirus-Dark";
+    show-icons: true;
+    window-format: "{w}   {t}";
+}
+
+/* Catppuccin Mocha, matching i3 */
+* {
+    base:     #1e1e2e;
+    crust:    #11111b;
+    lavender: #b4befe;
+    overlay0: #6c7086;
+    red:      #f38ba8;
+    surface0: #313244;
+    text:     #cdd6f4;
+
+    background-color: transparent;
+    text-color: @text;
+}
+
+window {
+    width: 640px;
+    background-color: @base;
+    border: 2px;
+    border-color: @lavender;
+    border-radius: 8px;
+}
+
+mainbox {
+    padding: 12px;
+    spacing: 8px;
+}
+
+inputbar {
+    padding: 8px 12px;
+    spacing: 8px;
+    background-color: @surface0;
+    border-radius: 6px;
+    children: [prompt, entry];
+}
+
+prompt {
+    text-color: @lavender;
+}
+
+entry {
+    placeholder: "Search";
+    placeholder-color: @overlay0;
+}
+
+message {
+    padding: 8px 12px;
+    background-color: @surface0;
+    border-radius: 6px;
+}
+
+listview {
+    lines: 8;
+    fixed-height: false;
+    scrollbar: false;
+    spacing: 4px;
+}
+
+element {
+    padding: 6px 12px;
+    spacing: 10px;
+    border-radius: 6px;
+}
+
+element normal.normal, element alternate.normal,
+element normal.active, element alternate.active {
+    background-color: transparent;
+    text-color: @text;
+}
+
+element normal.urgent, element alternate.urgent {
+    background-color: transparent;
+    text-color: @red;
+}
+
+element selected.normal, element selected.active, element selected.urgent {
+    background-color: @lavender;
+    text-color: @crust;
+}
+
+element-icon {
+    size: 1.25em;
+}
+
+element-text {
+    text-color: inherit;
+    vertical-align: 0.5;
+}

@@ -42,6 +42,8 @@ if [ -e /etc/systemd/system/display-manager.service ]; then
   mkdir -p "$HOME"/.config/qt6ct/colors
   cp qt6ct.conf "$HOME"/.config/qt6ct/qt6ct.conf
   cp qt6ct-catppuccin.conf "$HOME"/.config/qt6ct/colors/catppuccin-mocha-lavender.conf
+  mkdir -p "$HOME"/.config/rofi
+  cp rofi.rasi "$HOME"/.config/rofi/config.rasi
   cp xprofile "$HOME"/.xprofile
   mkdir -p "$HOME"/.local/bin
   cp lock-screen "$HOME"/.local/bin/lock-screen
