@@ -1,0 +1,8 @@
+[Unit]
+Description=Change the wallpaper every three hours
+
+[Timer]
+OnCalendar=00/3:00
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,9 @@
+[Unit]
+Description=Change the wallpaper with Variety
+
+[Service]
+Type=oneshot
+# Without a running instance, variety --next would start one outside the X
+# session; Variety changes the wallpaper itself when i3 starts it.
+ExecCondition=/usr/bin/pgrep --uid %U --exact variety
+ExecStart=/usr/bin/variety --next

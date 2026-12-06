@@ -48,6 +48,17 @@ if [ -e /etc/systemd/system/display-manager.service ]; then
   mkdir -p "$HOME"/.local/bin
   cp lock-screen "$HOME"/.local/bin/lock-screen
   cp rofi-askpass "$HOME"/.local/bin/rofi-askpass
+  mkdir -p "$HOME"/.config/systemd/user
+  cp variety-next.service variety-next.timer "$HOME"/.config/systemd/user/
+  systemctl --user daemon-reload
+  systemctl --user enable --now variety-next.timer
+  # The timer replaces Variety's own interval, which pauses during suspend.
+  # Variety changes the wallpaper on start, when the timer skips it.
+  variety_conf="$HOME"/.config/variety/variety.conf
+  if [ -e "$variety_conf" ]; then
+    sed -i -e 's/^change_enabled = .*/change_enabled = False/' \
+      -e 's/^change_on_start = .*/change_on_start = True/' "$variety_conf"
+  fi
 fi
 
 # Shell
