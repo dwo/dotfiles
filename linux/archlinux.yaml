@@ -265,6 +265,13 @@
       name: sddm
       enabled: yes
 
+- name: Lenient failed login lockout
+  ansible.builtin.lineinfile:
+    path: /etc/security/faillock.conf
+    regexp: '^#? *{{ item.key }} *='
+    line: "{{ item.key }} = {{ item.value }}"
+  loop: "{{ {'deny': 10, 'unlock_time': 60} | dict2items }}"
+
 # The default picks the most recently synced mirrors worldwide, regardless
 # of distance; rank recent ones by download speed from this machine instead.
 - name: Mirror selection
