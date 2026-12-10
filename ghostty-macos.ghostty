@@ -1,0 +1,6 @@
+alpha-blending = linear
+background = 000000
+background-blur = 10
+background-opacity = 0.85
+font-thicken = true
+font-thicken-strength = 0

@@ -1,5 +1,6 @@
 background-opacity = 0.9
 config-file = ?linux.ghostty
+config-file = ?macos.ghostty
 font-family = Hack Nerd Font
 font-size = 13
 window-padding-x = 16

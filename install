@@ -79,6 +79,9 @@ fi
 # Ghostty
 mkdir -p "$HOME"/.config/ghostty
 cp config.ghostty "$HOME"/.config/ghostty/config.ghostty
+if [ "$(uname)" == "Darwin" ]; then
+  cp ghostty-macos.ghostty "$HOME"/.config/ghostty/macos.ghostty
+fi
 
 # GNU Screen
 cp screenrc "$HOME"/.screenrc
