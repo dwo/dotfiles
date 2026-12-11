@@ -4,3 +4,4 @@ background-blur = 5
 background-opacity = 0.85
 font-thicken = true
 font-thicken-strength = 0
+theme = Apple System Colors
