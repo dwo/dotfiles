@@ -1,4 +1,6 @@
-background-opacity = 0.9
+alpha-blending = linear
+background = 000000
+background-opacity = 0.85
 config-file = ?linux.ghostty
 config-file = ?macos.ghostty
 font-family = Hack Nerd Font
