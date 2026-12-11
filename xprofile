@@ -1,3 +1,5 @@
+# FreeType leaves stem darkening off by default, which makes small text look thin.
+export FREETYPE_PROPERTIES="autofitter:no-stem-darkening=0 cff:no-stem-darkening=0"
 export QT_QPA_PLATFORMTHEME=qt6ct
 export TERMINAL=ghostty
 

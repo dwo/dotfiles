@@ -12,6 +12,7 @@ i3status-rust
 maim
 memtest86+-efi  # Memory test boot entry
 nautilus
+noto-fonts-cjk
 noto-fonts-emoji
 nss-mdns  # .local names through Avahi
 pavucontrol
@@ -21,6 +22,7 @@ qt6ct
 resources
 rofi
 ttf-hack-nerd
+ttf-liberation  # Stand-ins for Arial, Courier New and Times New Roman
 udiskie
 variety
 xclip
