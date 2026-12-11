@@ -6,6 +6,7 @@ export FREETYPE_PROPERTIES="autofitter:no-stem-darkening=0 autofitter:darkening-
 export QT_QPA_PLATFORMTHEME=qt6ct
 export TERMINAL=ghostty
 
-# i3bar only shows the tray on the primary output, and X marks none by default.
-xrandr --query | grep -q ' connected primary' ||
-  xrandr --output "$(xrandr --query | awk '/ connected/ { print $1; exit }')" --primary
+# X assumes 96 DPI whatever the monitor, so this sets Xft.dpi from the primary
+# output's real size. It also marks an output as primary, which i3bar needs to
+# show the tray.
+xlayoutdisplay --quiet
