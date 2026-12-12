@@ -339,6 +339,31 @@
   - paccache.timer
   - reflector.timer
 
+- name: Drive health warnings
+  when: "'smartmontools' in ansible_facts.packages"
+  block:
+  - name: Drive health notification script
+    ansible.builtin.copy:
+      src: "{{ playbook_dir }}/smartd-notify"
+      dest: /usr/local/bin/smartd-notify
+      mode: "0755"
+
+  # Warnings repeat at every check, half an hour apart, because one raised at
+  # boot comes before login and has no desktop to show on.
+  - name: Drive health monitoring settings
+    ansible.builtin.copy:
+      content: |
+        DEVICESCAN -a -m {{ user }} -M always -M exec /usr/local/bin/smartd-notify
+      dest: /etc/smartd.conf
+      mode: "0644"
+    register: smartd_config
+
+  - name: Drive health monitoring
+    ansible.builtin.systemd_service:
+      name: smartd.service
+      enabled: yes
+      state: "{{ 'restarted' if smartd_config.changed else 'started' }}"
+
 # On desktops the gcr agent can unlock keys from the login keyring, so the
 # passphrase isn't needed again after each login. Only one agent should run.
 - name: SSH agent

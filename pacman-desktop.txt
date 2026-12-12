@@ -21,6 +21,7 @@ qt6ct
 resources
 rofi
 rtkit  # Realtime priority for PipeWire
+smartmontools  # Drive health warnings
 ttf-hack-nerd
 ttf-liberation  # Stand-ins for Arial, Courier New and Times New Roman
 udiskie

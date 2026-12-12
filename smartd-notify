@@ -1,0 +1,8 @@
+#!/bin/sh
+# Shows smartd's warnings on the desktop of the user named by -m in smartd.conf.
+# smartd runs this as root, outside that user's session.
+bus=/run/user/$(id -u "$SMARTD_ADDRESS")/bus
+exec runuser -u "$SMARTD_ADDRESS" -- \
+  env DBUS_SESSION_BUS_ADDRESS="unix:path=$bus" \
+  notify-send --urgency=critical --app-name=smartd --icon=drive-harddisk \
+  "Drive problem: $SMARTD_DEVICE" "$SMARTD_MESSAGE"
