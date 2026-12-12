@@ -1,6 +1,7 @@
 7zip
 ansible
 curl
+dosfstools  # Boot partition check at startup
 fish
 fwupd  # Firmware updates, refreshed by a timer
 git
