@@ -116,6 +116,12 @@
     community.general.pacman:
       name: base-devel
 
+  - name: AUR packages without debug symbols
+    ansible.builtin.copy:
+      content: "OPTIONS+=(!debug)\n"
+      dest: /etc/makepkg.conf.d/no-debug.conf
+      mode: "0644"
+
   # AUR packages build as the user; makepkg and yay call sudo themselves for
   # the install step, reusing the authentication from this Ansible run.
   - name: yay
@@ -129,6 +135,13 @@
         makepkg -si --noconfirm
         rm -rf "$dir"
       creates: /usr/bin/yay
+
+  # paccache only prunes pacman's cache, so yay's would otherwise keep every
+  # download and build. -Y matters: without an operation, yay upgrades the system.
+  - name: AUR build files removed after installing
+    become: no
+    ansible.builtin.command: yay -Y --save --cleanafter
+    changed_when: no
 
   # i3lock-color replaces i3lock, and yay cannot resolve the conflict
   # unattended.
