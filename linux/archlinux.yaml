@@ -51,19 +51,28 @@
     replace: "[multilib]\nInclude = /etc/pacman.d/mirrorlist"
   register: multilib
 
-- name: Stock kernel boot image settings
-  ansible.builtin.slurp:
-    src: /etc/mkinitcpio.d/linux.preset
-  register: linux_preset
+- name: Stock kernel preset
+  ansible.builtin.stat:
+    path: /etc/mkinitcpio.d/linux.preset
+  register: linux_preset_file
 
-# linux-lts is a fallback boot option.
-- name: LTS kernel boot image settings
-  ansible.builtin.copy:
-    content: >-
-      {{ linux_preset.content | b64decode
-         | regex_replace("(?<=[-'])linux(?=[-.'\"])", 'linux-lts') }}
-    dest: /etc/mkinitcpio.d/linux-lts.preset
-    mode: "0644"
+# linux-lts is a fallback boot option. Machines without the stock kernel, such
+# as those running linux-zen, keep the preset mkinitcpio generates for it.
+- name: LTS kernel boot image
+  when: linux_preset_file.stat.exists
+  block:
+  - name: Stock kernel boot image settings
+    ansible.builtin.slurp:
+      src: /etc/mkinitcpio.d/linux.preset
+    register: linux_preset
+
+  - name: LTS kernel boot image settings
+    ansible.builtin.copy:
+      content: >-
+        {{ linux_preset.content | b64decode
+           | regex_replace("(?<=[-'])linux(?=[-.'\"])", 'linux-lts') }}
+      dest: /etc/mkinitcpio.d/linux-lts.preset
+      mode: "0644"
 
 - name: Packages
   community.general.pacman:

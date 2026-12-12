@@ -16,7 +16,12 @@ elif [ -e /etc/os-release ]; then
   if [ ! -e /usr/bin/ansible-playbook ]; then
     case "$ID" in
       arch)
-        sudo pacman -S --needed --noconfirm ansible
+        # Upgrading is left to the user, and refreshing the package databases
+        # without it risks mixing incompatible library versions.
+        if ! sudo pacman -S --needed --noconfirm ansible; then
+          echo "Couldn't install ansible. If its download wasn't found, upgrade the system or use an Arch Linux Archive mirror from the last upgrade."
+          exit 1
+        fi
         ;;
       ubuntu)
         sudo apt update
@@ -26,7 +31,8 @@ elif [ -e /etc/os-release ]; then
         ;;
     esac
   fi
-  ansible-playbook linux.yaml -K -e "user=$(whoami)"
+  # The configuration below relies on the packages installed here.
+  ansible-playbook linux.yaml -K -e "user=$(whoami)" || exit 1
 fi
 
 # Linux desktop, detected the same way as in linux.yaml

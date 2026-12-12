@@ -1,5 +1,6 @@
 audacity
 blueman
+dex  # Starts autostart entries under i3
 discord
 dunst
 feh
@@ -28,3 +29,4 @@ variety
 xclip
 xdg-user-dirs
 xorg-xrandr
+xss-lock  # Locks the screen when idle or suspending
