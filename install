@@ -124,7 +124,10 @@ if [ "${MISE_ENV:-}" == work ] || grep -qxF "$work_env" "$local_fish" 2>/dev/nul
   cp mise.work.toml "$HOME"/.config/mise/config.work.toml
   cp terraformrc "$HOME/.terraformrc"
 fi
-mise install --quiet --yes
+# mise lists every tool it's asked to install, even those already there.
+if [ -n "$(mise ls --missing)" ]; then
+  mise install --yes
+fi
 
 # Agent instructions
 mkdir -p "$HOME"/.config
