@@ -2,6 +2,7 @@ audacity
 blueman
 dex  # Starts autostart entries under i3
 dunst
+exfatprogs  # Checks and repairs exFAT USB sticks and SD cards
 feh
 ghostty
 gnome-keyring

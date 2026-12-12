@@ -18,3 +18,4 @@ starship
 tree
 unzip
 wget
+wireless-regdb  # Wi-Fi channels allowed in each country
