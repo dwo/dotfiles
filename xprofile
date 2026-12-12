@@ -8,11 +8,12 @@ export TERMINAL=ghostty
 # show the tray.
 xlayoutdisplay --quiet
 
-# Laptops are viewed from closer than monitors, at roughly 5/6 of the distance,
-# so the same physical size looks too big on a built-in (eDP) screen.
+# Laptops are viewed from closer than monitors, so the same physical size looks
+# too big on a built-in (eDP) screen. KDE's ratio: it treats 125 DPI on a laptop
+# like 96 on a monitor.
 if xrandr | grep -q '^eDP.* connected primary'; then
   dpi=$(xrdb -get Xft.dpi)
-  dpi=$((dpi * 5 / 6))
+  dpi=$((dpi * 96 / 125))
   echo "Xft.dpi: $((dpi < 96 ? 96 : dpi))" | xrdb -merge
   unset dpi
 fi
