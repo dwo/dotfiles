@@ -32,11 +32,14 @@ mise activate fish | source
 starship init fish | source
 
 # Latest Arch news, which flags upgrades that need manual steps. Fetching takes
-# a second or two, so show the saved copy and refresh it in the background.
+# a second or two, so show the saved copy and refresh it in the background. Only
+# the first shell shows it: the runtime directory is emptied at logout.
 if type -q yay
   function fish_greeting
     set -l news ~/.cache/arch-news
-    if test -e $news
+    set -l shown $XDG_RUNTIME_DIR/arch-news-shown
+    if test -e $news; and not test -e $shown
+      touch $shown
       echo (set_color --bold)"Arch Linux news"(set_color normal)" https://archlinux.org/news"
       # Each item is a headline and its text, ended by a line with only a colour
       # reset. Keep the headline and the first paragraph as a pair of lines.
