@@ -311,6 +311,7 @@
     enabled: yes
     state: started
   loop:
+  - fstrim.timer
   - fwupd-refresh.timer
   - paccache.timer
   - reflector.timer
