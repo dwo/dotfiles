@@ -63,18 +63,8 @@ if [ -e /etc/systemd/system/display-manager.service ]; then
   cp variety-next.service variety-next.timer "$HOME"/.config/systemd/user/
   systemctl --user daemon-reload
   systemctl --user enable --now variety-next.timer
-  # The timer replaces Variety's own interval, which pauses during suspend.
-  # Variety changes the wallpaper on start, when the timer skips it.
-  variety_conf="$HOME"/.config/variety/variety.conf
-  if [ -e "$variety_conf" ]; then
-    # Variety keeps its own state here too, so only change what's needed.
-    sed -i -e 's/^change_enabled = .*/change_enabled = False/' \
-      -e 's/^change_on_start = .*/change_on_start = True/' \
-      -e 's/^\(src[0-9]* = \)False|\(earthview|\|unsplash|\)/\1True|\2/' "$variety_conf"
-  else
-    mkdir -p "$(dirname "$variety_conf")"
-    cp variety.conf "$variety_conf"
-  fi
+  mkdir -p "$HOME"/.config/variety
+  cp variety.conf "$HOME"/.config/variety/variety.conf
 fi
 
 # Shell
