@@ -49,7 +49,19 @@
     path: /etc/pacman.conf
     regexp: '^#\[multilib\]\n#Include = /etc/pacman.d/mirrorlist'
     replace: "[multilib]\nInclude = /etc/pacman.d/mirrorlist"
-  register: multilib
+
+# Refreshing every database without upgrading would install packages built
+# against newer libraries than the system has, so only fetch the missing one.
+- name: multilib database
+  ansible.builtin.command:
+    cmd: pacman -Sy --config /dev/stdin
+    creates: /var/lib/pacman/sync/multilib.db
+    stdin: |
+      [options]
+      Architecture = auto
+      SigLevel = Required DatabaseOptional
+      [multilib]
+      Include = /etc/pacman.d/mirrorlist
 
 - name: Stock kernel preset
   ansible.builtin.stat:
@@ -77,7 +89,6 @@
 - name: Packages
   community.general.pacman:
     name: "{{ (package_lists | map('regex_replace', '#.*', '') | join(' ')).split() }}"
-    update_cache: "{{ multilib.changed }}"
   vars:
     package_lists:
     - "{{ lookup('ansible.builtin.file', playbook_dir + '/pacman.txt') }}"

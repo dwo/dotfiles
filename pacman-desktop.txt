@@ -1,10 +1,8 @@
 audacity
 blueman
 dex  # Starts autostart entries under i3
-discord
 dunst
 feh
-feishin
 ghostty
 gnome-keyring
 gvfs-dnssd  # Network devices in Files, found through Avahi
