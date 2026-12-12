@@ -175,3 +175,60 @@
       name: rgb-off.service
       enabled: yes
       daemon_reload: yes
+
+- name: Wallpapers
+  become: no
+  block:
+  - name: Wallpaper settings directories
+    ansible.builtin.file:
+      path: "~/.config/{{ item }}"
+      state: directory
+      mode: "0755"
+    loop: [systemd/user, variety]
+
+  # Variety keeps choices made in its settings window in this file, so only new
+  # machines get the whole of it.
+  - name: Initial Variety settings
+    ansible.builtin.copy:
+      src: "{{ playbook_dir }}/variety.conf"
+      dest: ~/.config/variety/variety.conf
+      mode: "0644"
+      force: no
+
+  # These must come before the file's first section.
+  - name: Variety settings for the wallpaper timer
+    ansible.builtin.lineinfile:
+      path: ~/.config/variety/variety.conf
+      regexp: '^{{ item.key }} *='
+      line: "{{ item.key }} = {{ item.value }}"
+      insertbefore: BOF
+    loop: "{{ {'change_enabled': 'False', 'change_on_start': 'True'} | dict2items }}"
+
+  # Variety's first run adds a login entry for itself. With i3 starting it too,
+  # the second launch would open the settings window at every login.
+  - name: Variety first run already done
+    ansible.builtin.copy:
+      content: ""
+      dest: ~/.config/variety/.firstrun
+      mode: "0644"
+      force: no
+
+  - name: No Variety login entry
+    ansible.builtin.file:
+      path: ~/.config/autostart/variety.desktop
+      state: absent
+
+  - name: Wallpaper timer units
+    ansible.builtin.copy:
+      src: "{{ playbook_dir }}/{{ item }}"
+      dest: "~/.config/systemd/user/{{ item }}"
+      mode: "0644"
+    loop: [variety-next.service, variety-next.timer]
+
+  - name: Wallpaper timer
+    ansible.builtin.systemd_service:
+      name: variety-next.timer
+      scope: user
+      enabled: yes
+      state: started
+      daemon_reload: yes

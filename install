@@ -59,16 +59,6 @@ if [ -e /etc/systemd/system/display-manager.service ]; then
   cp lock-screen "$HOME"/.local/bin/lock-screen
   cp rofi-askpass "$HOME"/.local/bin/rofi-askpass
   cp screenshot "$HOME"/.local/bin/screenshot
-  mkdir -p "$HOME"/.config/systemd/user
-  cp variety-next.service variety-next.timer "$HOME"/.config/systemd/user/
-  systemctl --user daemon-reload
-  systemctl --user enable --now variety-next.timer
-  mkdir -p "$HOME"/.config/variety
-  cp variety.conf "$HOME"/.config/variety/variety.conf
-  # Variety's first run adds a login entry for itself. With i3 starting it too,
-  # the second launch would open the settings window at every login.
-  touch "$HOME"/.config/variety/.firstrun
-  rm -f "$HOME"/.config/autostart/variety.desktop
 fi
 
 # Shell
