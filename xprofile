@@ -7,3 +7,12 @@ export TERMINAL=ghostty
 # output's real size. It also marks an output as primary, which i3bar needs to
 # show the tray.
 xlayoutdisplay --quiet
+
+# Laptops are viewed from closer than monitors, at roughly 5/6 of the distance,
+# so the same physical size looks too big on a built-in (eDP) screen.
+if xrandr | grep -q '^eDP.* connected primary'; then
+  dpi=$(xrdb -get Xft.dpi)
+  dpi=$((dpi * 5 / 6))
+  echo "Xft.dpi: $((dpi < 96 ? 96 : dpi))" | xrdb -merge
+  unset dpi
+fi
