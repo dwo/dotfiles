@@ -305,11 +305,34 @@
     dest: /etc/xdg/reflector/reflector.conf
     mode: "0644"
 
+# The timer catches up the moment the machine resumes from suspend, before the
+# network is back.
+- name: Mirror selection retry directory
+  ansible.builtin.file:
+    path: /etc/systemd/system/reflector.service.d
+    state: directory
+    mode: "0755"
+
+- name: Mirror selection retries
+  ansible.builtin.copy:
+    content: |
+      [Unit]
+      StartLimitIntervalSec=10min
+      StartLimitBurst=5
+
+      [Service]
+      Restart=on-failure
+      RestartSec=1min
+    dest: /etc/systemd/system/reflector.service.d/retry.conf
+    mode: "0644"
+  register: reflector_retry
+
 - name: Maintenance timers
   ansible.builtin.systemd_service:
     name: "{{ item }}"
     enabled: yes
     state: started
+    daemon_reload: "{{ reflector_retry.changed }}"
   loop:
   - fstrim.timer
   - fwupd-refresh.timer
