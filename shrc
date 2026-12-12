@@ -37,10 +37,26 @@ if type -q yay
   function fish_greeting
     set -l news ~/.cache/arch-news
     if test -e $news
-      tail -n 3 $news
+      echo (set_color --bold)"Arch Linux news"(set_color normal)" https://archlinux.org/news"
+      # Each item is a headline and its text, ended by a line with only a colour
+      # reset. Keep the headline and the first paragraph as a pair of lines.
+      awk '
+        function finish() { if (headline) print headline "\n" summary; headline = summary = ""; done = 0 }
+        $0 == "\033[0m" { finish(); next }
+        { gsub(/\033\[[0-9;]*m/, "") }
+        !headline { headline = $0; next }
+        /^ *$/ { done = summary != ""; next }
+        !done { summary = summary (summary ? " " : "") $0 }
+        END { finish() }
+      ' $news | tail -n 6 | while read -l headline; and read -l summary
+        string shorten --max $COLUMNS -- $headline
+        set_color brblack
+        string shorten --max $COLUMNS -- "  $summary"
+        set_color normal
+      end
     end
     if test -z "$(find $news -mtime -1 2>/dev/null)"
-      sh -c 'yay -Pwwq > "$1.new" && mv "$1.new" "$1"' sh $news &>/dev/null &
+      sh -c 'yay -Pww > "$1.new" && mv "$1.new" "$1"' sh $news &>/dev/null &
       disown
     end
   end
