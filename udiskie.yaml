@@ -1,0 +1,8 @@
+# The Doxie scanner drops off USB for every scan, which would notify each time it
+# goes and comes back. Seedvault's importer mounts its card when needed.
+#
+# Matched by symlink because that's still known once the Doxie is gone, unlike its
+# drive's name, and covers both the card and its partition.
+device_config:
+- symlinks: /dev/disk/by-id/usb-Apparent_Doxie_*
+  ignore: true
