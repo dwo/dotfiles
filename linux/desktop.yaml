@@ -120,7 +120,7 @@
     src: "{{ playbook_dir }}/dunst-{{ item }}.conf"
     dest: "/etc/dunst/dunstrc.d/{{ item }}.conf"
     mode: "0644"
-  loop: [click, fullscreen]
+  loop: [click, fullscreen, theme]
 
 # The kernel's default 30-50 ms interval limits mice to 20-33 updates a second,
 # which makes pointer motion visibly choppy.
