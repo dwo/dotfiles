@@ -14,7 +14,8 @@
 
 ## Git and Files
 
-- Isolate sessions in branches and worktrees under `<project>/.worktrees`.
+- When multiple sessions are active in the same repository, isolate each on its own branch in a worktree under `<project>/.worktrees`.
+  Prefer sparse checkouts for large repositories.
 - Amend small changes when the previous commit message remains accurate.
 - Review and rebase PRs / squash commits once a PR goes above 5 commits.
 - Never skip commit signing; ask me to unlock the key if needed.
