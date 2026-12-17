@@ -15,7 +15,10 @@
 ## Git and Files
 
 - When multiple sessions are active in the same repository, isolate each on its own branch in a worktree under `<project>/.worktrees`.
-  Prefer sparse checkouts for large repositories.
+- In large repositories, use sparse checkout for every new worktree, including managed worktrees.
+  If created with a full checkout, run `git sparse-checkout set --cone <directories...>` before editing to include the task and its dependencies.
+  Verify the selection with `git sparse-checkout list` and expand it with `git sparse-checkout add <directory>` as needed.
+  Use `git grep <pattern> HEAD` to search beyond the checkout.
 - Amend small changes when the previous commit message remains accurate.
 - Review and rebase PRs / squash commits once a PR goes above 5 commits.
 - Never skip commit signing; ask me to unlock the key if needed.
